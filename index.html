@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onboarding</title>
+<style>
+  /* ── Brand tokens: edit these to match your branding ─────────────── */
+  :root {
+    --brand: #b40101;          /* primary accent (KW red as a starting point) */
+    --brand-dark: #8a0000;
+    --ink: #1a1a1a;
+    --ink-soft: #555;
+    --paper: #f7f5f2;
+    --card: #ffffff;
+    --line: #e3ded8;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 6px solid var(--brand);
+    border-radius: var(--radius);
+    max-width: 480px;
+    width: 100%;
+    padding: 40px 36px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+  }
+
+  h1 { font-size: 1.7rem; line-height: 1.2; margin-bottom: 8px; }
+
+  .sub {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+  }
+
+  label {
+    display: block;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  label .req { color: var(--brand); }
+
+  input, select {
+    width: 100%;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    margin-bottom: 4px;
+    background: #fcfbfa;
+    color: var(--ink);
+  }
+  input:focus, select:focus {
+    outline: 2px solid var(--brand);
+    outline-offset: 1px;
+    background: #fff;
+  }
+
+  .hint {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+  }
+  .field { margin-bottom: 18px; }
+  .field .hint { margin-bottom: 0; }
+
+  /* Yes/No radio group */
+  .radio-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .radio-row label {
+    flex: 1;
+    margin: 0;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+    background: #fcfbfa;
+  }
+  .radio-row input { display: none; }
+  .radio-row input:checked + span {
+    /* styled via JS-free trick below */
+  }
+  .radio-row label.selected {
+    border-color: var(--brand);
+    background: #fdeeee;
+    color: var(--brand-dark);
+    font-weight: 700;
+  }
+
+  /* Honeypot — hidden from people, bots fill it in */
+  .hp { position: absolute; left: -9999px; opacity: 0; height: 0; overflow: hidden; }
+
+  button.submit {
+    width: 100%;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #fff;
+    background: var(--brand);
+    border: none;
+    border-radius: 6px;
+    padding: 14px;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: background 0.15s ease;
+  }
+  button.submit:hover { background: var(--brand-dark); }
+  button.submit:disabled { background: #b9b3ac; cursor: wait; }
+
+  .msg {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.95rem;
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 6px;
+    display: none;
+  }
+  .msg.ok { display: block; background: #eef7ee; color: #1e5c2a; border: 1px solid #bfe0c4; }
+  .msg.err { display: block; background: #fbeeee; color: #7c1f1f; border: 1px solid #ecc8c8; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Onboarding</h1>
+  <p class="sub">Fill out the form below to get started.</p>
+
+  <div id="signupForm">
+    <div class="field">
+      <label for="email">Email <span class="req">*</span></label>
+      <input id="email" type="email" autocomplete="email" placeholder="example@example.com" required>
+    </div>
+
+    <div class="field">
+      <label for="name">Name <span class="req">*</span></label>
+      <input id="name" type="text" autocomplete="name" required>
+    </div>
+
+    <div class="field">
+      <label for="pronoun">Pronoun</label>
+      <input id="pronoun" type="text" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label for="phone">Phone Number <span class="req">*</span></label>
+      <input id="phone" type="tel" autocomplete="tel" placeholder="(000) 000-0000" required>
+      <p class="hint">Format: (000) 000-0000.</p>
+    </div>
+
+    <div class="field">
+      <label for="marketCenter">Market Center <span class="req">*</span></label>
+      <select id="marketCenter" required>
+        <option value="" disabled selected>Please Select</option>
+        <option value="338">338</option>
+        <option value="464">464</option>
+        <option value="10">10</option>
+        <option value="826">826</option>
+        <option value="552">552</option>
+        <option value="630">630</option>
+        <option value="226">226</option>
+        <option value="430">430</option>
+        <option value="711">711</option>
+        <option value="405">405</option>
+        <option value="261">261</option>
+        <option value="305">305</option>
+        <option value="965">965</option>
+        <option value="1117">1117</option>
+        <option value="1176">1176</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Dual Career Agent <span class="req">*</span></label>
+      <div class="radio-row" id="dualCareer">
+        <label data-val="Yes"><input type="radio" name="dualCareer" value="Yes">Yes</label>
+        <label data-val="No"><input type="radio" name="dualCareer" value="No">No</label>
+      </div>
+    </div>
+
+    <!-- Honeypot field: leave empty -->
+    <div class="hp" aria-hidden="true">
+      <label for="company_website">Company website</label>
+      <input id="company_website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <button class="submit" id="submitBtn" type="button">Submit</button>
+    <div id="msg" class="msg"></div>
+  </div>
+</div>
+
+<script>
+  const btn = document.getElementById("submitBtn");
+  const msg = document.getElementById("msg");
+
+  // Yes/No selection styling
+  let dualCareerValue = "";
+  document.querySelectorAll("#dualCareer label").forEach((lbl) => {
+    lbl.addEventListener("click", () => {
+      document.querySelectorAll("#dualCareer label").forEach(l => l.classList.remove("selected"));
+      lbl.classList.add("selected");
+      dualCareerValue = lbl.dataset.val;
+    });
+  });
+
+  btn.addEventListener("click", async () => {
+    const payload = {
+      email: document.getElementById("email").value,
+      name: document.getElementById("name").value,
+      pronoun: document.getElementById("pronoun").value,
+      phone: document.getElementById("phone").value,
+      marketCenter: document.getElementById("marketCenter").value,
+      dualCareer: dualCareerValue,
+      company_website: document.getElementById("company_website").value,
+    };
+
+    if (!payload.email.trim() || !payload.name.trim() || !payload.phone.trim()) {
+      show("err", "Please fill in your email, name, and phone number.");
+      return;
+    }
+    if (!payload.marketCenter) { show("err", "Please select your Market Center."); return; }
+    if (!payload.dualCareer) { show("err", "Please indicate whether you're a dual career agent."); return; }
+
+    btn.disabled = true;
+    btn.textContent = "Submitting…";
+
+    try {
+      const res = await fetch("/.netlify/functions/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+
+      if (res.ok && data.ok) {
+        show("ok", "Thanks! Your onboarding info has been submitted.");
+        document.getElementById("signupForm").querySelectorAll("input").forEach(i => i.value = "");
+        document.getElementById("marketCenter").selectedIndex = 0;
+        document.querySelectorAll("#dualCareer label").forEach(l => l.classList.remove("selected"));
+        dualCareerValue = "";
+      } else {
+        show("err", data.error || "Something went wrong. Please try again.");
+      }
+    } catch {
+      show("err", "Couldn't reach the server. Please try again.");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Submit";
+    }
+  });
+
+  function show(kind, text) {
+    msg.className = "msg " + kind;
+    msg.textContent = text;
+  }
+</script>
+
+</body>
+</html>
